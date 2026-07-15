@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>翠翠小精靈的命運魔杖(Jean’s world) 🌍 國際小旅行課堂抽籤器</title>
+    <style>
+        /* 教室裡的國際小旅行與機場藍天風格 CSS */
+        :root {
+            --travel-sky-top: #73a6cb; /* 晴空深藍 */
+            --travel-sky-light: #bfe3f7; /* 晴空淡藍 */
+            --travel-bg: #eef7fc; /* 輕盈基調 */
+            --travel-panel: rgba(255, 255, 255, 0.96); /* 機場大廳亮白面板 */
+            --travel-ocean: #1e6091; /* 探險大洋藍 */
+            --travel-ocean-glow: rgba(30, 96, 145, 0.25);
+            --travel-compass: #d9a05b; /* 羅盤復古金 */
+            --travel-accent: #e76f51; /* 護照出境章橘紅 */
+            --text-main: #2b2d42; 
+            --text-muted: #5c677d; 
+            --scroll-bg: #fdf7e7; /* 航海羊皮紙 */
+            --text-dark: #3d2612; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+        }
+
+        body {
+            background-color: var(--travel-bg);
+            /* 運用多重漸層打造藍天、白雲效果 */
+            background-image: 
+                linear-gradient(to bottom, var(--travel-sky-top) 0%, var(--travel-sky-light) 250px, #eef7fc 600px),
+                radial-gradient(circle at 15% 350px, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 80px),
+                radial-gradient(circle at 20% 380px, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100px),
+                radial-gradient(circle at 75% 200px, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 90px),
+                radial-gradient(circle at 80% 230px, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 110px);
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-main);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* 標題區：蔚藍出境大廳感 */
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            padding: 15px 0;
+        }
+
+        header h1 {
+            font-size: 2.6rem;
+            color: #ffffff;
+            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+        }
+
+        header p {
+            color: #ffffff;
+            background: rgba(231, 111, 81, 0.95);
+            font-size: 1.1rem;
+            margin-top: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 機場旅行箱/登機提示板 風格卡片 */
+        .magic-card {
+            background: var(--travel-panel);
+            border-radius: 16px;
+            border: 1px solid rgba(30, 96, 145, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .magic-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 6px;
+            background: linear-gradient(90deg, var(--travel-ocean), var(--travel-compass), var(--travel-accent));
+        }
+
+        .magic-card h2 {
+            font-size: 1.45rem;
+            color: var(--travel-ocean);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 機場登機門切換鈕 (Gate Mode) */
+        .portal-zone {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 5px;
+        }
+
+        .portal-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--travel-ocean);
+            border: 2px solid var(--travel-ocean);
+            padding: 10px 24px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px; /* 方正剛硬的機場告示牌感 */
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .portal-btn:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px var(--travel-ocean-glow);
+        }
+
+        .portal-btn.active {
+            background: linear-gradient(135deg, var(--travel-ocean) 0%, #13466d 100%);
+            color: #ffffff;
+            border-color: var(--travel-ocean);
+            box-shadow: 0 4px 12px var(--travel-ocean-glow);
+        }
+
+        /* 控制主面板 */
+        .magic-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .spell-input-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f1f7fa;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid #e1edf5;
+            flex-wrap: wrap;
+        }
+
+        .spell-input-group label {
+            font-size: 1rem;
+            color: var(--text-main);
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .magic-number {
+            width: 70px;
+            background: #ffffff;
+            border: 2px solid var(--travel-compass);
+            border-radius: 6px;
+            color: var(--travel-ocean);
+            font-size: 1.2rem;
+            padding: 5px;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+        }
+
+        .magic-checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--travel-ocean);
+            cursor: pointer;
+        }
+
+        /* 啟航大按鈕 */
+        .wand-trigger {
+            background: linear-gradient(135deg, var(--travel-accent) 0%, #d65a31 100%);
+            color: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(231, 111, 81, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wand-trigger:hover {
+            transform: scale(1.01);
+            box-shadow: 0 6px 20px rgba(231, 111, 81, 0.45);
+        }
+
+        /* 旅遊預告舞台 (中籤人機票票根) */
+        .prophecy-stage {
+            background: #f8fafc;
+            border: 2px dashed #b4c6d4;
+            border-radius: 12px;
+            min-height: 220px;
+            padding: 20px;
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stage-hint {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .destiny-names {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        /* 經典出境機票票根卡片 */
+        .destiny-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 6px solid var(--travel-accent);
+            color: var(--text-main);
+            padding: 12px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+            animation: summon 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* 模擬機票缺口效果 */
+        .destiny-card::before, .destiny-card::after {
+            content: '';
+            position: absolute;
+            width: 10px; height: 10px;
+            background: #f8fafc; /* 與背景同色 */
+            border-radius: 50%;
+            left: -8px;
+        }
+        .destiny-card::before { top: 25%; }
+        .destiny-card::after { bottom: 25%; }
+
+        .destiny-card .c-name {
+            font-size: 1.9rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .destiny-card .e-name {
+            font-size: 1.1rem;
+            color: var(--travel-ocean);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .destiny-card span.seat-no {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            border-bottom: 1px dotted #cbd5e1;
+            padding-bottom: 2px;
+            margin-bottom: 4px;
+            width: 100%;
+            text-align: center;
+        }
+
+        @keyframes summon {
+            0% { transform: scale(0.4) translateY(10px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .mana-pool-info {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        /* 🛠️ 重點修正：臨時新夥伴輸入區 (加入 flex-wrap 與寬度分配，防止爆開) */
+        .summon-newcomer-zone {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            flex-wrap: wrap; /* 容許在小螢幕自動換行 */
+            align-items: center;
+        }
+
+        .newcomer-input {
+            flex: 1 1 130px; /* 彈性拉伸，最小寬度 130px */
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            padding: 8px 12px;
+            outline: none;
+            min-width: 0; /* 修正 flex 容器內 input 無法縮小 bug */
+        }
+
+        .newcomer-input:focus {
+            border-color: var(--travel-ocean);
+            box-shadow: 0 0 6px var(--travel-ocean-glow);
+        }
+
+        .btn-summon-newcomer {
+            flex: 0 0 auto; /* 固定大小不被壓縮 */
+            background: var(--travel-ocean);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 18px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap; /* 強制文字不換行 */
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-summon-newcomer:hover {
+            background: #144366;
+        }
+
+        /* 名冊滾動卷軸 */
+        .parchment-scroll {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            max-height: 480px;
+            overflow-y: auto;
+        }
+
+        .magic-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .magic-table th {
+            background-color: #f8fafc;
+            color: var(--travel-ocean);
+            padding: 14px 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            border-bottom: 2px solid var(--travel-ocean);
+        }
+
+        .magic-table td {
+            padding: 12px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            vertical-align: middle;
+        }
+
+        .magic-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .magic-table tr.absent-row {
+            background: #fff5f5 !important;
+        }
+
+        .magic-table tr.absent-row td {
+            color: #a0aec0;
+        }
+
+        .name-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .spell-input-name {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-main);
+            font-size: 1.05rem;
+            padding: 2px 4px;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 140px;
+            font-weight: bold;
+        }
+
+        .spell-input-name:focus {
+            background: #ffffff;
+            border-color: var(--travel-ocean);
+            outline: none;
+        }
+
+        .spell-input-eng {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--travel-ocean);
+            font-size: 0.9rem;
+            padding: 2px 4px;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 140px;
+            font-weight: 600;
+        }
+
+        .spell-input-eng:focus {
+            background: #ffffff;
+            border-color: var(--travel-ocean);
+            outline: none;
+        }
+
+        /* 里程數按鈕 */
+        .score-capsule {
+            display: inline-flex;
+            align-items: center;
+            gap: 1px;
+            background: #f1f5f9;
+            border-radius: 30px;
+            padding: 2px 4px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .mana-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mana-plus {
+            background-color: #2a9d8f;
+            color: white;
+        }
+        .mana-plus:hover { transform: scale(1.1); }
+
+        .mana-minus {
+            background-color: #e76f51;
+            color: white;
+        }
+        .mana-minus:hover { transform: scale(1.1); }
+
+        .mana-val {
+            display: inline-block;
+            width: 40px;
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: bold;
+        }
+
+        .mana-val.positive { color: #2a9d8f; }
+        .mana-val.negative { color: #e76f51; }
+
+        .summary-wrapper {
+            grid-column: 1 / -1;
+            margin-top: 10px;
+        }
+
+        /* 羊皮紙出境報告 */
+        .scroll-container {
+            background-color: var(--scroll-bg);
+            background-image: radial-gradient(circle, rgba(217,160,91,0.05) 0%, rgba(139,69,19,0.08) 100%);
+            border: 6px double #8b6508;
+            border-radius: 6px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08), inset 0 0 30px rgba(139,69,19,0.1);
+            padding: 35px;
+            margin-top: 25px;
+            color: var(--text-dark);
+            display: none;
+            position: relative;
+        }
+
+        .scroll-header {
+            text-align: center;
+            border-bottom: 2px solid #8b6508;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .scroll-header h1 {
+            font-size: 2.2rem;
+            color: #5c3a21;
+            margin-bottom: 5px;
+        }
+
+        .scroll-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .scroll-item {
+            border: 1px solid rgba(139, 69, 19, 0.2);
+            padding: 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.15rem;
+            background: rgba(255, 255, 255, 0.5);
+            font-weight: bold;
+        }
+
+        .scroll-item.has-mana {
+            background: rgba(217, 160, 91, 0.15);
+            border: 1px solid #8b6508;
+        }
+
+        .scroll-item.absent {
+            background: rgba(0, 0, 0, 0.03);
+            color: #8c857b;
+            border-style: dashed;
+        }
+
+        .scroll-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn-magic {
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-wand-style {
+            background: linear-gradient(135deg, var(--travel-ocean) 0%, #154568 100%);
+            color: white;
+        }
+
+        .btn-save-style {
+            background: linear-gradient(135deg, #8b6508 0%, #5c4205 100%);
+            color: white;
+        }
+
+        .btn-reset-style {
+            background: #f1f5f9;
+            color: var(--travel-ocean);
+            border: 1px solid #cbd5e1;
+            padding: 6px 15px;
+            font-size: 0.9rem;
+            box-shadow: none;
+        }
+        .btn-reset-style:hover { background: #e2e8f0; }
+
+        .magic-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-content {
+            background: #ffffff;
+            border-top: 6px solid var(--travel-ocean);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .modal-content h3 {
+            color: var(--travel-ocean);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌍 翠翠小精靈的命運魔杖(Jean’s world)</h1>
+        <br>
+        <p>✈️ 翻開世界地圖，漫步國際小旅行，迎接今日的幸運旅伴！</p>
+    </header>
+
+    <div class="container">
+        <!-- 頂部班級切換 機場登機門 -->
+        <div class="portal-zone" id="portalZone"></div>
+
+        <!-- 左側面板：導航台 -->
+        <div class="magic-card magic-controls">
+            <h2>🧭 國際小旅行導航台 (<span id="titleClass">306</span>班)</h2>
+            
+            <div class="spell-input-group">
+                <label>
+                    抽選旅伴人數：
+                    <input type="number" id="drawCount" class="magic-number" value="1" min="1" max="29">
+                </label>
+                
+                <label style="margin-left: auto;">
+                    <input type="checkbox" id="allowRepeat" class="magic-checkbox" >
+                    容許重複選召
+                </label>
+            </div>
+
+            <button class="wand-trigger" id="btnWand">
+                ✈️ 啟航！輕點命運魔杖
+            </button>
+
+            <div class="mana-pool-info" id="manaPoolText">
+                航班整備中，隨時可以出發...
+            </div>
+
+            <div class="prophecy-stage" id="prophecyStage">
+                <div class="stage-hint" id="stageStatus">等待羅盤轉動，探索下一站的幸運兒</div>
+                <div class="destiny-names" id="stageNames"></div>
+            </div>
+
+            <div style="text-align: right;">
+                <button class="btn-magic btn-reset-style" id="btnResetPool">
+                    🔄 重整旅行池 (手動清空抽籤池)
+                </button>
+            </div>
+        </div>
+
+        <!-- 右側面板：班級大名冊 -->
+        <div class="magic-card" style="display: flex; flex-direction: column;">
+            <h2>🧳 旅伴名冊與里程加成 (<span id="studentCount">0</span>人)</h2>
+            
+            <!-- 臨時新加入旅伴區塊：已修正按鈕排版 -->
+            <div class="summon-newcomer-zone">
+                <input type="text" id="newStudentName" class="newcomer-input" placeholder="新旅伴中文名...">
+                <input type="text" id="newStudentEng" class="newcomer-input" placeholder="英文名(如: Leo)...">
+                <button class="btn-summon-newcomer" id="btnAddStudent">🎒 隨行加入</button>
+            </div>
+            
+            <div class="parchment-scroll">
+                <table class="magic-table">
+                    <thead>
+                        <tr>
+                            <th width="15%">座號</th>
+                            <th width="40%">旅伴姓名 / 英文名</th>
+                            <th width="15%">缺席</th>
+                            <th width="30%">里程加成</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rosterBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 底部結算：全寬 -->
+        <div class="magic-card summary-wrapper">
+            <h2>🏁 國際小旅行終點站結算</h2>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">
+                本趟旅程結束之時，請點擊下方按鈕召喚「黃金航海羊皮紙結算書」，方便使用手機直接照相留存，或一鍵將結果下載為歷史紀錄檔案 (.CSV)。
+            </p>
+            <button class="btn-magic btn-wand-style" id="btnSummary">
+                📊 召喚黃金航海羊皮紙結算書
+            </button>
+
+            <!-- 羊皮紙卷軸 -->
+            <div class="scroll-container" id="scrollContainer">
+                <div class="scroll-header">
+                    <h1 id="scrollTitle">306 班 - 國際小旅行成果紀錄</h1>
+                    <p id="scrollTime">旅行時間：-- / -- / --</p>
+                </div>
+                <div class="scroll-grid" id="scrollGrid"></div>
+                
+                <div class="scroll-actions">
+                    <button class="btn-magic btn-save-style" id="btnSave">
+                        💾 存檔 (下載 CSV 紀錄檔)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示彈窗 -->
+    <div class="magic-modal" id="magicModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">🧭 航行密語</h3>
+            <p id="modalBody">旅程中發生了奇妙的事。</p>
+            <button class="btn-magic btn-wand-style" id="btnModalClose" style="padding: 8px 25px; font-size:1rem;">收到</button>
+        </div>
+    </div>
+
+    <script>
+        // 內嵌來自 Excel 檔案的完整名冊與英文名字數據[cite: 1]
+        const rawClassData = {
+            "306": [[1,"吳帛陽","Duke"],[2,"呂其錚","Sam"],[3,"李宗祐","Vic"],[4,"周偉祥","Sean"],[5,"洪丞宥","Arvin"],[6,"洪紹齊","Jack"],[7,"洪皓傑","King"],[8,"陳豊諺","Ken"],[9,"黃彥豪","Hans"],[11,"黃龍","Dragon"],[12,"李恩綦","Jason"],[13,"蔡震葳","Willy"],[14,"鄭揚宇","Andy"],[15,"龔祥睿","Ray"],[17,"林宜君","Eva"],[18,"林彩芳","Joy"],[19,"邱靖鈞","Anna"],[20,"張晴雯","Tina"],[21,"郭家彤","Caridee"],[22,"陳可婕","Jessie"],[23,"黃羽含","Anna"],[24,"黃昀晴","Iris"],[25,"黃紫誼","Emma"],[26,"葉芷琳","Mina"],[27,"鄭妍蓁","Jamie"],[28,"駱語晴","Una"],[29,"蘇子晴","Susu"],[30,"楊庭瑜","Elaine"],[31,"王宥喬","Jojo"]],
+            "310": [[1,"古文正","Vincent"],[2,"吳承翰","Hank"],[3,"呂泳霖","Lin"],[4,"李亞勳","Lucas"],[5,"李韋橖","Henry"],[6,"阮永康","Ken"],[7,"張天寶","Yoyo"],[8,"張丞濠","Brian"],[9,"陳侑威","Wayne"],[10,"華沅泰","Danny"],[11,"黃淯翔","Brey"],[12,"楊期翔","Chris"],[13,"溫冠翔","Brayden"],[14,"劉人境","Richie"],[15,"蔡秉倫","Bruno"],[16,"王育雅","Hannah"],[17,"吳沛縯","Penny"],[19,"吳芷瑄","Lucy"],[20,"吳郁婷","Nagi"],[21,"李秀宣","Claire"],[22,"邱昱甄","Lisa"],[23,"邱裕淇","Mia"],[24,"張品蓁","Megan"],[25,"張簡亦晴","Eva"],[26,"劉妤禎","Janet"],[27,"潘可音","Melody"],[28,"蔡羽涵","Wendy"],[29,"簡苡帆","Evonne"],[30,"黃翊溱","Erica"]],
+            "317": [[1,"巴邦尼","Sam"],[2,"李易杰","Jay"],[3,"林雨潮","Justin"],[4,"陳琨璋","Johnny"],[5,"黃胤智","Ian"],[6,"林妤萍","Ophelia"],[7,"林沂璇","Lillian"],[8,"俞彥君","Aishly"],[9,"張芷涵","Geela"],[10,"梁音姿","Ina"],[11,"梁真甄","Laura"],[12,"郭品岑","Olivia"],[13,"曾鈺瑄","Winni"],[14,"黃予柔","Sunny"],[15,"黃丞妤","Cillin"],[16,"黃言禧","Sara"],[17,"黃若淇","Loki"],[18,"黃渝晴","Cherry"],[19,"葉家恩","Veronica"],[20,"劉宣圻","Mirabelle"],[21,"潘筱霏","Fiona"],[22,"蔡侑凌","Amina"],[23,"蔡欣苡","Emma"],[24,"蘇沛翎","Cara"],[25,"龔俐文","Elain"],[26,"龔靖恩","Minnie"]]
+        };
+
+        let rosterDb = {};
+        let currentActiveGroup = "306";
+        let spellDrawPool = [];
+
+        let audioCtx = null;
+        function playMagicSound() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const notes = [587.33, 698.46, 880.00, 1174.66];
+                notes.forEach((freq, index) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + (index * 0.06));
+                    gain.gain.setValueAtTime(0.08, now + (index * 0.06));
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (index * 0.06) + 0.4);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + (index * 0.06));
+                    osc.stop(now + (index * 0.06) + 0.4);
+                });
+            } catch(e) {}
+        }
+
+        function showMagicAlert(title, message) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerText = message;
+            document.getElementById('magicModal').style.display = 'flex';
+        }
+
+        function initializeSystem() {
+            for (let cls in rawClassData) {
+                rosterDb[cls] = [];
+                rawClassData[cls].forEach((item) => {
+                    rosterDb[cls].push({
+                        num: item[0],
+                        name: item[1],
+                        eng: item[2],
+                        isAbsent: false,
+                        manaValue: 0
+                    });
+                });
+            }
+        }
+
+        function buildPortalButtons() {
+            const portalZone = document.getElementById('portalZone');
+            portalZone.innerHTML = '';
+            for (let cls in rosterDb) {
+                const btn = document.createElement('button');
+                btn.className = `portal-btn ${cls === currentActiveGroup ? 'active' : ''}`;
+                btn.innerHTML = `✈️ Gate ${cls}`;
+                btn.addEventListener('click', function() {
+                    switchActiveGroup(cls);
+                });
+                portalZone.appendChild(btn);
+            }
+        }
+
+        function switchActiveGroup(groupName) {
+            currentActiveGroup = groupName;
+            const btns = document.querySelectorAll('.portal-btn');
+            btns.forEach(b => {
+                if (b.innerText.includes(groupName)) b.classList.add('active');
+                else b.classList.remove('active');
+            });
+
+            document.getElementById('titleClass').innerText = groupName;
+            document.getElementById('scrollContainer').style.display = 'none';
+            document.getElementById('newStudentName').value = '';
+            document.getElementById('newStudentEng').value = '';
+
+            renderRoster();
+            rechargePool();
+            resetStage();
+        }
+
+        function renderRoster() {
+            const students = rosterDb[currentActiveGroup];
+            document.getElementById('studentCount').innerText = students.length;
+            const tbody = document.getElementById('rosterBody');
+            tbody.innerHTML = '';
+
+            students.forEach((student, index) => {
+                const tr = document.createElement('tr');
+                if (student.isAbsent) tr.className = 'absent-row';
+
+                // 座號
+                const tdNum = document.createElement('td');
+                tdNum.innerText = student.num;
+                tr.appendChild(tdNum);
+
+                // 中英文姓名
+                const tdName = document.createElement('td');
+                const container = document.createElement('div');
+                container.className = 'name-container';
+
+                const nameInput = document.createElement('input');
+                nameInput.type = 'text';
+                nameInput.className = 'spell-input-name';
+                nameInput.value = student.name;
+                nameInput.addEventListener('change', function() {
+                    student.name = this.value.trim();
+                });
+
+                const engInput = document.createElement('input');
+                engInput.type = 'text';
+                engInput.className = 'spell-input-eng';
+                engInput.value = student.eng;
+                engInput.addEventListener('change', function() {
+                    student.eng = this.value.trim();
+                });
+
+                container.appendChild(nameInput);
+                container.appendChild(engInput);
+                tdName.appendChild(container);
+                tr.appendChild(tdName);
+
+                // 缺席
+                const tdAbsent = document.createElement('td');
+                const checkAbsent = document.createElement('input');
+                checkAbsent.type = 'checkbox';
+                checkAbsent.className = 'magic-checkbox';
+                checkAbsent.checked = student.isAbsent;
+                checkAbsent.addEventListener('change', function() {
+                    student.isAbsent = this.checked;
+                    renderRoster();
+                    rechargePool();
+                });
+                tdAbsent.appendChild(checkAbsent);
+                tr.appendChild(tdAbsent);
+
+                // 里程數加減
+                const tdScore = document.createElement('td');
+                const scoreCapsule = document.createElement('div');
+                scoreCapsule.className = 'score-capsule';
+
+                const btnMinus = document.createElement('button');
+                btnMinus.className = 'mana-btn mana-minus';
+                btnMinus.innerText = '-';
+                btnMinus.addEventListener('click', function() {
+                    student.manaValue--;
+                    manaLabel.innerText = getScoreString(student.manaValue);
+                    setManaClass(manaLabel, student.manaValue);
+                });
+
+                const manaLabel = document.createElement('span');
+                manaLabel.className = 'mana-val';
+                manaLabel.innerText = getScoreString(student.manaValue);
+                setManaClass(manaLabel, student.manaValue);
+
+                const btnPlus = document.createElement('button');
+                btnPlus.className = 'mana-btn mana-plus';
+                btnPlus.innerText = '+';
+                btnPlus.addEventListener('click', function() {
+                    student.manaValue++;
+                    manaLabel.innerText = getScoreString(student.manaValue);
+                    setManaClass(manaLabel, student.manaValue);
+                });
+
+                scoreCapsule.appendChild(btnMinus);
+                scoreCapsule.appendChild(manaLabel);
+                scoreCapsule.appendChild(btnPlus);
+                tdScore.appendChild(scoreCapsule);
+                tr.appendChild(tdScore);
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function getScoreString(val) {
+            return val > 0 ? `+${val}` : `${val}`;
+        }
+
+        function setManaClass(element, val) {
+            element.className = 'mana-val';
+            if (val > 0) element.classList.add('positive');
+            if (val < 0) element.classList.add('negative');
+        }
+
+        function rechargePool() {
+            const students = rosterDb[currentActiveGroup];
+            spellDrawPool = [];
+            students.forEach((std, index) => {
+                if (!std.isAbsent) spellDrawPool.push(index);
+            });
+            
+            const countInput = document.getElementById('drawCount');
+            const activeCount = spellDrawPool.length;
+            countInput.max = activeCount;
+            
+            if (parseInt(countInput.value) > activeCount) {
+                countInput.value = activeCount > 0 ? activeCount : 0;
+            } else if (parseInt(countInput.value) <= 0 && activeCount > 0) {
+                countInput.value = 1;
+            }
+            updatePoolText();
+        }
+
+        function updatePoolText() {
+            const allowRepeat = document.getElementById('allowRepeat').checked;
+            const textEl = document.getElementById('manaPoolText');
+            if (allowRepeat) {
+                textEl.innerHTML = `🧭 羅盤模式：<strong>重複抽選狀態</strong> (登機總人數：${spellDrawPool.length} 人)`;
+            } else {
+                textEl.innerHTML = `🧭 旅行名額池剩餘未抽中人數：<strong>${spellDrawPool.length}</strong> 人`;
+            }
+        }
+
+        function resetStage() {
+            document.getElementById('stageStatus').innerText = "等待羅盤轉動，探索下一站的幸運兒";
+            document.getElementById('stageNames').innerHTML = "";
+        }
+
+        // 抽籤大按鈕事件
+        document.getElementById('btnWand').addEventListener('click', function() {
+            const countInput = document.getElementById('drawCount');
+            let count = parseInt(countInput.value) || 1;
+            const allowRepeat = document.getElementById('allowRepeat').checked;
+            const students = rosterDb[currentActiveGroup];
+            const activeStudents = students.filter(s => !s.isAbsent);
+
+            if (activeStudents.length === 0) {
+                showMagicAlert("🧭 導航失效", "當前班級全員皆為缺席，無法啟航！");
+                return;
+            }
+
+            if (count > activeStudents.length) {
+                showMagicAlert("🧭 人數調校", `抽選人數超過在線總數，已將人數下修為上限 ${activeStudents.length} 人。`);
+                count = activeStudents.length;
+                countInput.value = count;
+            }
+
+            if (!allowRepeat && spellDrawPool.length < count) {
+                showMagicAlert("🧭 燃料見底", `池內剩餘人數 (${spellDrawPool.length}人) 不足供您抽選 ${count} 人。請點擊右下方重整旅行池！`);
+                return;
+            }
+
+            playMagicSound();
+            let elapsed = 0;
+            const duration = 1000;
+            const interval = 60;
+            
+            document.getElementById('stageStatus').innerText = "✈️ 飛往世界各地的幸運航班轉動中... ✈️";
+            
+            const timer = setInterval(() => {
+                const tempArr = [];
+                for (let i = 0; i < count; i++) {
+                    const randStd = activeStudents[Math.floor(Math.random() * activeStudents.length)];
+                    tempArr.push(randStd);
+                }
+                
+                document.getElementById('stageNames').innerHTML = tempArr.map(s => {
+                    return `<div class="destiny-card" style="opacity: 0.7;">
+                        <span class="c-name">${s.name}</span>
+                        <span class="e-name">${s.eng}</span>
+                    </div>`;
+                }).join('');
+                elapsed += interval;
+            }, interval);
+
+            setTimeout(() => {
+                clearInterval(timer);
+                let chosenIndices = [];
+
+                if (allowRepeat) {
+                    let currentAvailable = [...spellDrawPool];
+                    for (let i = 0; i < count; i++) {
+                        const rIdx = Math.floor(Math.random() * currentAvailable.length);
+                        chosenIndices.push(currentAvailable.splice(rIdx, 1)[0]);
+                    }
+                } else {
+                    for (let i = 0; i < count; i++) {
+                        const rIdx = Math.floor(Math.random() * spellDrawPool.length);
+                        chosenIndices.push(spellDrawPool.splice(rIdx, 1)[0]);
+                    }
+                    updatePoolText();
+                }
+
+                document.getElementById('stageStatus').innerText = "🏆 獲選本次小旅行的明星組員：";
+                document.getElementById('stageNames').innerHTML = chosenIndices.map(idx => {
+                    return `<div class="destiny-card">
+                        <span class="seat-no">PASSENGER SEAT ${students[idx].num}</span>
+                        <span class="c-name">${students[idx].name}</span>
+                        <span class="e-name">${students[idx].eng}</span>
+                    </div>`;
+                }).join('');
+
+                if (!allowRepeat && spellDrawPool.length === 0) {
+                    setTimeout(() => {
+                        showMagicAlert("🔔 本輪旅伴皆已造訪完畢", "全班所有在線學子均已輪流中籤！系統已自動為您重整池子。");
+                        rechargePool();
+                    }, 500);
+                }
+            }, duration);
+        });
+
+        // 新增旅伴
+        function addNewStudent() {
+            const nameEl = document.getElementById('newStudentName');
+            const engEl = document.getElementById('newStudentEng');
+            const name = nameEl.value.trim();
+            const eng = engEl.value.trim() || "Guest";
+
+            if (!name) {
+                showMagicAlert("🧭 登記失敗", "請先輸入新旅伴的中文姓名！");
+                return;
+            }
+
+            const students = rosterDb[currentActiveGroup];
+            const nextNum = students.length > 0 ? Math.max(...students.map(s => s.num)) + 1 : 1;
+
+            students.push({
+                num: nextNum,
+                name: name,
+                eng: eng,
+                isAbsent: false,
+                manaValue: 0
+            });
+
+            nameEl.value = '';
+            engEl.value = '';
+            renderRoster();
+            rechargePool();
+            
+            const scrollArea = document.querySelector('.parchment-scroll');
+            scrollArea.scrollTop = scrollArea.scrollHeight;
+
+            showMagicAlert("✨ 歡迎新旅伴", `已成功將「${name} (${eng})」加入 ${currentActiveGroup} 班！(座號：${nextNum})`);
+        }
+
+        document.getElementById('btnAddStudent').addEventListener('click', addNewStudent);
+
+        document.getElementById('btnResetPool').addEventListener('click', function() {
+            rechargePool();
+            showMagicAlert("🧭 羅盤重置", "旅行抽籤池已完成重新裝填，所有在線旅伴皆已回歸池內！");
+        });
+
+        document.getElementById('allowRepeat').addEventListener('change', function() {
+            rechargePool();
+        });
+
+        document.getElementById('btnModalClose').addEventListener('click', function() {
+            document.getElementById('magicModal').style.display = 'none';
+        });
+
+        // 召喚黃金航海羊皮紙
+        document.getElementById('btnSummary').addEventListener('click', function() {
+            const scrollContainer = document.getElementById('scrollContainer');
+            const scrollGrid = document.getElementById('scrollGrid');
+            const now = new Date();
+            const formatTime = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+            document.getElementById('scrollTitle').innerText = `✨ ${currentActiveGroup} 班 - 國際小旅行成果紀錄`;
+            document.getElementById('scrollTime').innerText = `抵達時間：${formatTime}`;
+
+            scrollGrid.innerHTML = '';
+            const students = rosterDb[currentActiveGroup];
+
+            students.forEach(s => {
+                const item = document.createElement('div');
+                let scText = "0";
+                if (s.manaValue > 0) {
+                    scText = `+${s.manaValue}`;
+                    item.className = 'scroll-item has-mana';
+                } else if (s.manaValue < 0) {
+                    scText = `${s.manaValue}`;
+                    item.className = 'scroll-item has-mana';
+                } else {
+                    item.className = 'scroll-item';
+                }
+
+                if (s.isAbsent) {
+                    item.className = 'scroll-item absent';
+                    item.innerHTML = `<span>${s.num}. <s>${s.name}</s> <small>缺席</small></span>`;
+                } else {
+                    item.innerHTML = `<span style="font-size:0.95rem; display:flex; flex-direction:column;">
+                        <span>${s.num}. ${s.name}</span>
+                        <span style="color:var(--travel-ocean); font-size:0.8rem;">${s.eng}</span>
+                    </span> <span>${scText}</span>`;
+                }
+                scrollGrid.appendChild(item);
+            });
+
+            scrollContainer.style.display = 'block';
+            scrollContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 下載 CSV 檔
+        document.getElementById('btnSave').addEventListener('click', function() {
+            const students = rosterDb[currentActiveGroup];
+            const now = new Date();
+            const fileDate = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`;
+
+            let csvData = "\uFEFF";
+            csvData += "座號,姓名,英文名,出缺席狀態,今日累積里程積分\n";
+
+            students.forEach(s => {
+                const status = s.isAbsent ? "缺席" : "出席";
+                csvData += `${s.num},${s.name},${s.eng},${status},${s.manaValue}\n`;
+            });
+
+            const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute("href", url);
+            link.setAttribute("download", `${currentActiveGroup}_${fileDate}_國際小旅行記分.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        initializeSystem();
+        buildPortalButtons();
+        switchActiveGroup("306");
+    </script>
+</body>
+</html>
